@@ -1,0 +1,116 @@
+@import "@fontsource-variable/fraunces/standard.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #F2F5F9;
+  color: #2A3441;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  /* Safety net: nothing should ever make the page scroll sideways on phones.
+     `clip` (unlike `hidden`) does not break position: sticky. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: #C48A1C;
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #F2F5F9; }
+::-webkit-scrollbar-thumb { background: #F0C25A; border: 2px solid #F2F5F9; border-radius: 6px; }
+
+/* Focus ring, consistent across the site */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #C48A1C;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Corner registration marks used to frame sections, tying to the drafting/blueprint motif */
+.reg-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.reg-corner::before, .reg-corner::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.reg-corner::before { width: 100%; height: 1px; top: 50%; }
+.reg-corner::after { height: 100%; width: 1px; left: 50%; }
+
+.text-balance { text-wrap: balance; }
+
+/* Used by the horizontally scrolling case-study row (this class was
+   referenced before but never defined). */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #F0C25A transparent;
+}
+
+/* Hide scrollbars on horizontally scrolling rows (filters etc.) but keep them scrollable. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Touch devices: iOS Safari zooms the whole page when a focused field has a
+   font size under 16px. Force 16px on touch screens so forms never zoom. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Range sliders: a bigger, easier-to-grab thumb on touch screens. */
+input[type="range"] {
+  touch-action: pan-y;
+}
+@media (pointer: coarse) {
+  input[type="range"] {
+    height: 28px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    height: 24px;
+    width: 24px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    height: 24px;
+    width: 24px;
+  }
+}
